@@ -1,0 +1,5 @@
+[
+  { "id": 1, "nombre": "Sitio web institucional", "descripcion": "Rediseño del sitio de la facultad.", "fecha_inicio": "2026-10-01", "fecha_fin": "2026-12-20", "estado": "activo", "lider_id": 2 },
+  { "id": 2, "nombre": "App de inventario",       "descripcion": "Control de inventario de laboratorio.", "fecha_inicio": "2026-09-15", "fecha_fin": "2027-01-30", "estado": "activo", "lider_id": 3 },
+  { "id": 3, "nombre": "Migración de servidores", "descripcion": "Traslado de servicios a la nube.", "fecha_inicio": "2026-06-01", "fecha_fin": "2026-10-30", "estado": "finalizado", "lider_id": 2 }
+]

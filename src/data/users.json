@@ -1,0 +1,8 @@
+[
+  { "id": 1, "nombre": "Ana Admin",     "email": "admin@demo.com",  "rol": "admin" },
+  { "id": 2, "nombre": "Luis Líder",    "email": "luis@demo.com",   "rol": "lider" },
+  { "id": 3, "nombre": "Laura Líder",   "email": "laura@demo.com",  "rol": "lider" },
+  { "id": 4, "nombre": "Pedro Pérez",   "email": "pedro@demo.com",  "rol": "integrante" },
+  { "id": 5, "nombre": "Marta Gómez",   "email": "marta@demo.com",  "rol": "integrante" },
+  { "id": 6, "nombre": "Juan Ruiz",     "email": "juan@demo.com",   "rol": "integrante" }
+]
