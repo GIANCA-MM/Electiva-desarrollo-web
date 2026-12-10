@@ -2,7 +2,6 @@
 
 Aplicación web full stack para organizar proyectos, asignar tareas a integrantes, hacer seguimiento de su avance y consultar responsabilidades. Proyecto final de **Desarrollo de Aplicaciones Web**.
 
-**Autor:** _Nombre Apellido_ · **Curso:** _Desarrollo de Aplicaciones Web_ · **Universidad:** _Universidad del Cauca_
 
 ## Tecnologías
 
