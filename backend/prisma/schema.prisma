@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Rol {
+  admin
+  lider
+  integrante
+}
+
+enum EstadoProyecto {
+  activo
+  finalizado
+}
+
+enum EstadoTarea {
+  pendiente
+  en_progreso
+  en_revision
+  completada
+}
+
+enum Prioridad {
+  baja
+  media
+  alta
+}
+
+// Los campos usan snake_case a propósito: la API devuelve los mismos nombres
+// que ya consume el frontend (project_id, fecha_limite, responsable_id...).
+
+model User {
+  id            Int      @id @default(autoincrement())
+  nombre        String   @db.VarChar(100)
+  email         String   @unique @db.VarChar(150)
+  password_hash String
+  rol           Rol      @default(integrante)
+  created_at    DateTime @default(now())
+
+  proyectos_liderados Project[]       @relation("LiderProyecto")
+  membresias          ProjectMember[]
+  tareas_asignadas    Task[]          @relation("ResponsableTarea")
+  cambios             TaskHistory[]
+
+  @@map("users")
+}
+
+model Project {
+  id           Int            @id @default(autoincrement())
+  nombre       String         @db.VarChar(120)
+  descripcion  String?
+  fecha_inicio DateTime       @db.Date
+  fecha_fin    DateTime       @db.Date
+  estado       EstadoProyecto @default(activo)
+  lider_id     Int
+  created_at   DateTime       @default(now())
+
+  lider    User            @relation("LiderProyecto", fields: [lider_id], references: [id], onDelete: Restrict)
+  miembros ProjectMember[]
+  tareas   Task[]
+
+  @@index([lider_id])
+  @@map("projects")
+}
+
+model ProjectMember {
+  project_id Int
+  user_id    Int
+
+  project Project @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@id([project_id, user_id])
+  @@index([user_id])
+  @@map("project_members")
+}
+
+model Task {
+  id             Int         @id @default(autoincrement())
+  project_id     Int
+  titulo         String      @db.VarChar(100)
+  descripcion    String?
+  estado         EstadoTarea @default(pendiente)
+  prioridad      Prioridad   @default(media)
+  responsable_id Int?
+  fecha_creacion DateTime    @default(dbgenerated("CURRENT_DATE")) @db.Date
+  fecha_limite   DateTime    @db.Date
+  updated_at     DateTime    @updatedAt
+
+  project     Project       @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  responsable User?         @relation("ResponsableTarea", fields: [responsable_id], references: [id], onDelete: SetNull)
+  historial   TaskHistory[]
+
+  @@index([project_id])
+  @@index([responsable_id])
+  @@index([estado])
+  @@index([fecha_limite])
+  @@map("tasks")
+}
+
+model TaskHistory {
+  id              Int          @id @default(autoincrement())
+  task_id         Int
+  user_id         Int
+  estado_anterior EstadoTarea?
+  estado_nuevo    EstadoTarea
+  fecha           DateTime     @default(now())
+
+  task Task @relation(fields: [task_id], references: [id], onDelete: Cascade)
+  user User @relation(fields: [user_id], references: [id], onDelete: Restrict)
+
+  @@index([task_id])
+  @@map("task_history")
+}
